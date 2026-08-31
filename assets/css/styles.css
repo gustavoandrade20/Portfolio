@@ -1498,3 +1498,140 @@ button {
   transform: translateY(0);
 
 }
+
+/* ================= MOBILE MENU FIX ================= */
+
+body.menu-open {
+  overflow: hidden;
+}
+
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+
+  width: 280px;
+  height: 100vh;
+
+  background: #0d0d0d;
+
+  z-index: 2000;
+
+  padding: 100px 35px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  border-left: 1px solid var(--border);
+
+  transition: right 0.35s ease;
+
+  visibility: hidden;
+}
+
+
+.mobile-menu.active {
+  right: 0;
+  visibility: visible;
+}
+
+
+.mobile-close {
+  position: absolute;
+
+  top: 25px;
+  right: 25px;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
+  border: none;
+
+  color: white;
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  z-index: 2001;
+}
+
+
+.mobile-menu>a {
+  display: block;
+
+  color: var(--text-secondary);
+
+  font-size: 18px;
+
+  padding: 10px 0;
+
+  transition: color 0.2s ease;
+}
+
+
+.mobile-menu>a:hover {
+  color: var(--accent);
+}
+
+
+.mobile-social {
+  display: flex;
+
+  gap: 20px;
+
+  margin-top: 30px;
+}
+
+
+.mobile-social a {
+  font-size: 20px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 950px) {
+
+  .nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+
+    border-radius: 6px;
+
+    color: white;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+  }
+
+  .menu-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+}

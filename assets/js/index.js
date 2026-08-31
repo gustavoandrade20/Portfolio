@@ -1,3 +1,5 @@
+// ================= MENU MOBILE =================
+
 const menuButton = document.querySelector(".menu-button");
 const mobileMenu = document.querySelector(".mobile-menu");
 const mobileClose = document.querySelector(".mobile-close");
@@ -6,28 +8,30 @@ const mobileLinks = document.querySelectorAll(".mobile-menu a");
 
 
 function openMenu() {
-
   mobileMenu.classList.add("active");
-
-  document.body.style.overflow = "hidden";
-
+  document.body.classList.add("menu-open");
 }
 
 
 function closeMenu() {
-
   mobileMenu.classList.remove("active");
-
-  document.body.style.overflow = "";
-
+  document.body.classList.remove("menu-open");
 }
 
 
-menuButton.addEventListener("click", openMenu);
+// Abrir menu
+if (menuButton) {
+  menuButton.addEventListener("click", openMenu);
+}
 
-mobileClose.addEventListener("click", closeMenu);
+
+// Fechar menu
+if (mobileClose) {
+  mobileClose.addEventListener("click", closeMenu);
+}
 
 
+// Fechar ao clicar em algum link
 mobileLinks.forEach(link => {
 
   link.addEventListener("click", closeMenu);
@@ -35,18 +39,17 @@ mobileLinks.forEach(link => {
 });
 
 
+// Fechar pressionando ESC
 document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
-
     closeMenu();
-
   }
 
 });
 
 
-/* ================= SCROLL REVEAL ================= */
+// ================= SCROLL REVEAL =================
 
 const revealElements = document.querySelectorAll(
   ".project-card, .stack-category, .process-item, .about-text, .contact-box"
@@ -84,7 +87,7 @@ revealElements.forEach(element => {
 });
 
 
-/* ================= CURRENT YEAR ================= */
+// ================= ANO DO FOOTER =================
 
 const yearElement = document.querySelector(".footer-container p");
 
