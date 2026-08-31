@@ -1,83 +1,96 @@
-// CARROSSEL
-const track = document.querySelector(".carousel-track");
-const cards = document.querySelectorAll(".project-card");
-const prevBtn = document.querySelector(".prev");
-const nextBtn = document.querySelector(".next");
+const menuButton = document.querySelector(".menu-button");
+const mobileMenu = document.querySelector(".mobile-menu");
+const mobileClose = document.querySelector(".mobile-close");
 
-let index = 0;
-const total = cards.length;
+const mobileLinks = document.querySelectorAll(".mobile-menu a");
 
-function updateCarousel() {
-  track.style.transform = `translateX(-${index * 100}%)`;
+
+function openMenu() {
+
+  mobileMenu.classList.add("active");
+
+  document.body.style.overflow = "hidden";
+
 }
 
-nextBtn.addEventListener("click", () => {
-  index++;
-  if (index >= total) index = 0;
-  updateCarousel();
-});
 
-prevBtn.addEventListener("click", () => {
-  index--;
-  if (index < 0) index = total - 1;
-  updateCarousel();
-});
+function closeMenu() {
+
+  mobileMenu.classList.remove("active");
+
+  document.body.style.overflow = "";
+
+}
 
 
-// ZOOM AO CLICAR NA IMAGEM
-const overlay = document.getElementById("img-overlay");
-const overlayImg = document.getElementById("overlay-img");
-const thumbs = document.querySelectorAll(".project-thumb img");
+menuButton.addEventListener("click", openMenu);
+
+mobileClose.addEventListener("click", closeMenu);
 
 
-thumbs.forEach(img => {
-  img.addEventListener("click", () => {
-    overlay.style.display = "flex";
-    overlayImg.src = img.src;
-  });
-});
+mobileLinks.forEach(link => {
 
-overlay.addEventListener("click", () => {
-  overlay.style.display = "none";
+  link.addEventListener("click", closeMenu);
+
 });
 
 
-// EFEITO DIGITAR H2 DO INÍCIO
+document.addEventListener("keydown", event => {
 
-const text = "Desenvolvedor Back-End Júnior";
-const speed = 150;
-const eraseSpeed = 90;
-const pause = 4000;
+  if (event.key === "Escape") {
 
-let i = 0;
-let typing = true;
+    closeMenu();
 
-function typeEffect() {
-  const h2 = document.getElementById("type-text");
-
-  if (typing) {
-    h2.textContent = text.substring(0, i);
-    i++;
-
-    if (i <= text.length) {
-      setTimeout(typeEffect, speed);
-    } else {
-      typing = false;
-      setTimeout(typeEffect, pause);
-    }
-
-  } else {
-    h2.textContent = text.substring(0, i);
-    i--;
-
-    if (i >= 0) {
-      setTimeout(typeEffect, eraseSpeed);
-    } else {
-      typing = true;
-      setTimeout(typeEffect, 700);
-    }
   }
+
+});
+
+
+/* ================= SCROLL REVEAL ================= */
+
+const revealElements = document.querySelectorAll(
+  ".project-card, .stack-category, .process-item, .about-text, .contact-box"
+);
+
+
+const observer = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+  {
+    threshold: 0.08
+  }
+);
+
+
+revealElements.forEach(element => {
+
+  element.classList.add("reveal");
+
+  observer.observe(element);
+
+});
+
+
+/* ================= CURRENT YEAR ================= */
+
+const yearElement = document.querySelector(".footer-container p");
+
+if (yearElement) {
+
+  yearElement.innerHTML =
+    `© ${new Date().getFullYear()} Gustavo.dev`;
+
 }
-
-typeEffect();
-
